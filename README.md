@@ -721,6 +721,13 @@ This project builds upon the excellent work of:
   </p>
 </div>
 
+---
+
+## Local copy
+
+This repository was cloned locally into the workspace by the user `shaleen-wonder-ent` for initial development and testing. The local branch `shaleen/init-readme` contains a small README update.
+
+
 <!-- MARKDOWN LINKS & IMAGES -->
 
 [contributors-shield]: https://img.shields.io/github/contributors/jonathan-vella/azure-agentic-infraops.svg?style=for-the-badge
