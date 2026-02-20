@@ -1,0 +1,117 @@
+{
+  "name": "infraops-scaffolder",
+  "displayName": "Agentic InfraOps Scaffolder",
+  "description": "Initialize any VS Code workspace with Azure Agentic InfraOps agents, skills, and MCP configuration — no repo clone needed.",
+  "version": "0.1.0",
+  "publisher": "agentic-infraops",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Azure",
+    "Other"
+  ],
+  "keywords": [
+    "azure",
+    "infrastructure",
+    "copilot",
+    "agents",
+    "bicep",
+    "waf",
+    "well-architected"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "icon": "resources/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jonathan-vella/azure-agentic-infraops"
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "infraops.initialize",
+        "title": "InfraOps: Initialize Workspace",
+        "icon": "$(rocket)"
+      },
+      {
+        "command": "infraops.update",
+        "title": "InfraOps: Update Agents & Skills",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "infraops.status",
+        "title": "InfraOps: Show Workflow Status",
+        "icon": "$(info)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "infraops",
+          "title": "InfraOps",
+          "icon": "resources/infraops-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "infraops": [
+        {
+          "id": "infraops.artifacts",
+          "name": "Artifacts",
+          "when": "infraops.initialized"
+        },
+        {
+          "id": "infraops.workflow",
+          "name": "Workflow Steps",
+          "when": "infraops.initialized"
+        }
+      ]
+    },
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "infraops.initialize",
+          "when": "workspaceFolderCount > 0"
+        },
+        {
+          "command": "infraops.update",
+          "when": "infraops.initialized"
+        },
+        {
+          "command": "infraops.status",
+          "when": "infraops.initialized"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Agentic InfraOps",
+      "properties": {
+        "infraops.defaultRegion": {
+          "type": "string",
+          "default": "swedencentral",
+          "description": "Default Azure region for new projects."
+        },
+        "infraops.autoUpdate": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically update agents and skills when the extension updates."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.100.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.5.0"
+  }
+}
