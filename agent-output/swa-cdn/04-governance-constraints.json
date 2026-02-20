@@ -1,0 +1,55 @@
+{
+  "discoveryTimestamp": "2026-02-20T00:00:00Z",
+  "subscriptionId": "95ad0027-ffa7-4f15-8a92-76112d0073d9",
+  "discoveryMethod": "Azure REST API",
+  "totalPolicies": 5,
+  "blockers": 0,
+  "warnings": 0,
+  "policies": [
+    {
+      "displayName": "Deny Microsoft Fabric capacity creation",
+      "policyDefinitionId": "/subscriptions/95ad0027-ffa7-4f15-8a92-76112d0073d9/providers/Microsoft.Authorization/policyDefinitions/fb67d48b-28a3-456a-895b-0dd8b8b51850",
+      "scope": "/subscriptions/95ad0027-ffa7-4f15-8a92-76112d0073d9",
+      "effect": "Deny",
+      "enforcementMode": "Default",
+      "impactsProject": false,
+      "reason": "Only blocks Microsoft.Fabric/capacities — not used in this architecture"
+    },
+    {
+      "displayName": "Configure Azure Activity logs to stream to specified Log Analytics workspace",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/2465583e-4e78-4c15-b6be-a36cbc7c8b0f",
+      "scope": "/subscriptions/95ad0027-ffa7-4f15-8a92-76112d0073d9",
+      "effect": "DeployIfNotExists",
+      "enforcementMode": "Default",
+      "impactsProject": false,
+      "reason": "Auto-remediates activity log to existing loganalytics-for-vms workspace"
+    },
+    {
+      "displayName": "DeployActivityLogToLAW_Custom",
+      "policyDefinitionId": "/providers/Microsoft.Management/managementGroups/Shaleen-MG/providers/Microsoft.Authorization/policyDefinitions/7914f876-f4f9-46e3-83ae-dc4ebbff00e4",
+      "scope": "/subscriptions/95ad0027-ffa7-4f15-8a92-76112d0073d9",
+      "effect": "DeployIfNotExists",
+      "enforcementMode": "Default",
+      "impactsProject": false,
+      "reason": "Custom policy auto-deploying activity log — no conflict with project"
+    },
+    {
+      "displayName": "ASC Default",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policySetDefinitions/1f3afdf9-d0c9-4c3d-847f-89da613e70a8",
+      "scope": "/subscriptions/95ad0027-ffa7-4f15-8a92-76112d0073d9",
+      "effect": "Audit/AuditIfNotExists",
+      "enforcementMode": "Default",
+      "impactsProject": false,
+      "reason": "Security Center audit-only initiative — informational, no deployment impact"
+    },
+    {
+      "displayName": "Microsoft Azure region access restriction blocking West Europe region",
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/7509877f-d414-4d79-8d1f-d600ea78d087",
+      "scope": "/providers/Microsoft.Management/managementGroups/d832042c-0b39-4a9a-91f8-ef2b60153a96",
+      "effect": "Deny (override via resourceSelectors)",
+      "enforcementMode": "Default",
+      "impactsProject": false,
+      "reason": "resourceSelectors list does NOT include westeurope or swedencentral — our target regions are not blocked"
+    }
+  ]
+}

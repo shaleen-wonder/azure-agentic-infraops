@@ -6,7 +6,7 @@
     },
     "azure-pricing": {
       "type": "stdio",
-      "command": "${workspaceFolder}/mcp/azure-pricing-mcp/.venv/bin/python",
+      "command": "${workspaceFolder}/mcp/azure-pricing-mcp/.venv/Scripts/python.exe",
       "args": [
         "-m",
         "azure_pricing_mcp"
